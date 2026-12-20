@@ -214,7 +214,6 @@ set_wallpaper() {
     fi
 
     apply_wallust "$img" || true
-    notify "Wallpaper" "$(basename "$img")"
 }
 
 finish() {
@@ -262,7 +261,6 @@ case "${1:-random}" in
             exit 1
         }
         apply_wallust "$img" || { release_lock; exit 1; }
-        notify "Theme" "Synced to wallpaper colors"
         finish
         ;;
     restore)
